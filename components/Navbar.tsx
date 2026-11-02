@@ -12,9 +12,9 @@ import { useLanguage } from "./LanguageContext";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const { t, language } = useLanguage();
-  const { ui } = t;
-  const cvUrl = language === "fr" ? "/Salah_KHADIR_CV(fr).pdf" : "/Salah_KHADIR_CV(en).pdf";
+  const { t } = useLanguage();
+  const { ui, systemConfig } = t;
+  const cvUrl = systemConfig.cvUrl;
 
   useEffect(() => {
     if (isOpen) {

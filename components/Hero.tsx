@@ -11,9 +11,9 @@ export default function Hero() {
   const containerRef = useRef<HTMLElement>(null);
   const portraitRef = useRef<HTMLDivElement>(null);
   const [isHovering, setIsHovering] = useState(false);
-  const { t, language } = useLanguage();
+  const { t } = useLanguage();
   const { systemConfig, profile, ui } = t;
-  const cvUrl = language === "fr" ? "/Salah_KHADIR_CV(fr).pdf" : "/Salah_KHADIR_CV(en).pdf";
+  const cvUrl = systemConfig.cvUrl;
 
   useEffect(() => {
     const container = containerRef.current;

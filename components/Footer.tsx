@@ -23,11 +23,11 @@ function LinkedinIcon({ className = "", size = 15 }: { className?: string; size?
 }
 
 export default function Footer() {
-  const { t, language } = useLanguage();
+  const { t } = useLanguage();
   const { systemConfig, ui } = t;
   const [rabatTime, setRabatTime] = useState("");
 
-  const cvUrl = language === "fr" ? "/Salah_KHADIR_CV(fr).pdf" : "/Salah_KHADIR_CV(en).pdf";
+  const cvUrl = systemConfig.cvUrl;
   const currentYear = new Date().getFullYear();
 
   // Live Rabat Time Clock (Africa/Casablanca)

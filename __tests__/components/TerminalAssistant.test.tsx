@@ -36,4 +36,32 @@ describe('TerminalAssistant Component', () => {
       expect(backdrop).toHaveClass('opacity-0');
     }
   });
+
+  it('renders CV download action and contact info in assistant response', () => {
+    render(
+      <LanguageProvider>
+        <TerminalAssistant />
+      </LanguageProvider>
+    );
+
+    // CV Download Link exists with download attribute and target _blank
+    const cvLinks = screen.getAllByRole('link', { name: /Download CV/i });
+    expect(cvLinks.length).toBeGreaterThan(0);
+    const cvLink = cvLinks[0];
+    expect(cvLink).toHaveAttribute('href', '/Salah_KHADIR_CV_en.pdf');
+    expect(cvLink).toHaveAttribute('target', '_blank');
+    expect(cvLink).toHaveAttribute('download');
+
+    // Email link and copy button exist
+    const emailLink = screen.getByRole('link', { name: /salah\.khadir@outlook\.com/i });
+    expect(emailLink).toHaveAttribute('href', 'mailto:salah.khadir@outlook.com');
+
+    const copyBtn = screen.getByRole('button', { name: /Copy email address/i });
+    expect(copyBtn).toBeInTheDocument();
+
+    // LinkedIn link exists
+    const linkedinLink = screen.getByRole('link', { name: /LinkedIn/i });
+    expect(linkedinLink).toHaveAttribute('href', 'https://linkedin.com/in/salah-khadir');
+    expect(linkedinLink).toHaveAttribute('target', '_blank');
+  });
 });

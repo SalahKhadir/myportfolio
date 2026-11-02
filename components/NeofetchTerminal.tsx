@@ -29,7 +29,7 @@ const NEOFETCH_TEXT = `
 
 export default function NeofetchTerminal({ onClose }: { onClose: () => void }) {
   const router = useRouter();
-  const { language, t } = useLanguage();
+  const { t } = useLanguage();
   const [output, setOutput] = useState("");
   const [isReady, setIsReady] = useState(false);
   const [input, setInput] = useState("");
@@ -86,7 +86,7 @@ export default function NeofetchTerminal({ onClose }: { onClose: () => void }) {
       case "cat resume.pdf":
       case "cat resume":
         res = t.ui.terminal.neofetch.catResume;
-        window.open(language === "fr" ? "/Salah_KHADIR_CV(fr).pdf" : "/Salah_KHADIR_CV(en).pdf", "_blank");
+        window.open(t.systemConfig.cvUrl, "_blank");
         break;
       case "sudo hire salah":
         res = t.ui.terminal.neofetch.hireSalah;

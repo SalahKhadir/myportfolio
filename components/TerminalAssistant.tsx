@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useState, useEffect, useRef, useMemo } from "react";
+import React, { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import dynamic from "next/dynamic";
-import { Terminal, X, Send, Command } from "lucide-react";
+import { Terminal, X, Send, Command, Download, Mail, Copy, Check, ExternalLink } from "lucide-react";
 import { useLanguage } from "./LanguageContext";
+import type { content } from "@/resources/content";
 
 const NeofetchTerminal = dynamic(() => import("./NeofetchTerminal"), {
   ssr: false,
@@ -18,6 +19,131 @@ interface Message {
   content: string;
   animate?: boolean;
 }
+
+function LinkedinIcon({ className = "", size = 12 }: { className?: string; size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.64a1.64 1.64 0 1 0 0 3.28 1.64 1.64 0 0 0 0-3.28z" />
+    </svg>
+  );
+}
+
+function AssistantContactCard({
+  cvUrl,
+  email,
+  linkedin,
+  t,
+}: {
+  cvUrl: string;
+  email: string;
+  linkedin: string;
+  t: typeof content.en;
+}) {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = async (e: React.MouseEvent) => {
+    e.stopPropagation();
+    try {
+      if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(email);
+      } else {
+        const textarea = document.createElement("textarea");
+        textarea.value = email;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand("copy");
+        document.body.removeChild(textarea);
+      }
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Fallback
+    }
+  };
+
+  return (
+    <div className="mt-3 pt-2.5 border-t border-gray-200/80 dark:border-neutral-800 flex flex-col gap-2">
+      {/* Download CV Action Button */}
+      <a
+        href={cvUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        download
+        className="inline-flex items-center justify-between gap-3 px-3.5 py-2 rounded-xl bg-black dark:bg-white text-white dark:text-black hover:bg-accent dark:hover:bg-accent hover:text-white dark:hover:text-white text-xs font-mono font-medium transition-all group shadow-xs hover:scale-[1.01] active:scale-[0.99]"
+      >
+        <span className="flex items-center gap-2">
+          <Download size={14} className="shrink-0 text-accent group-hover:text-white transition-colors" />
+          <span className="font-semibold tracking-wide">{t.ui.terminal.downloadCv}</span>
+        </span>
+        <span className="text-[10px] opacity-80 font-mono uppercase tracking-wider px-1.5 py-0.5 rounded bg-white/20 dark:bg-black/10">
+          {t.ui.terminal.downloadCvLabel}
+        </span>
+      </a>
+
+      {/* Email & LinkedIn Action Badges */}
+      <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono">
+        {/* Email Pill with 1-click Copy */}
+        <div className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#202020] border border-gray-200 dark:border-neutral-700/80 text-gray-700 dark:text-gray-200 shadow-xs">
+          <Mail size={12} className="text-accent shrink-0" />
+          <a
+            href={`mailto:${email}`}
+            className="hover:underline hover:text-black dark:hover:text-white transition-colors"
+          >
+            {email}
+          </a>
+          <button
+            type="button"
+            onClick={handleCopy}
+            aria-label={t.ui.terminal.copyEmailAria}
+            className="ml-1 p-0.5 text-gray-400 hover:text-accent dark:hover:text-accent transition-colors cursor-pointer"
+            title={copied ? t.ui.terminal.emailCopied : t.ui.terminal.copyEmailAria}
+          >
+            {copied ? (
+              <span className="inline-flex items-center gap-0.5 text-emerald-500 font-bold text-[10px]">
+                <Check size={11} /> {t.ui.terminal.emailCopied}
+              </span>
+            ) : (
+              <Copy size={11} />
+            )}
+          </button>
+        </div>
+
+        {/* LinkedIn Pill */}
+        <a
+          href={linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#202020] border border-gray-200 dark:border-neutral-700/80 text-gray-700 dark:text-gray-200 hover:border-accent/50 hover:text-accent dark:hover:text-accent transition-all shadow-xs group"
+        >
+          <LinkedinIcon size={12} className="text-[#0A66C2] shrink-0" />
+          <span>{t.ui.terminal.linkedInLabel}</span>
+          <ExternalLink size={10} className="opacity-60 group-hover:opacity-100 transition-opacity" />
+        </a>
+      </div>
+    </div>
+  );
+}
+
+const markdownComponents = {
+  a: ({ href, children, ...props }: React.AnchorHTMLAttributes<HTMLAnchorElement>) => (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="text-accent underline hover:opacity-80 transition-opacity font-semibold"
+      {...props}
+    >
+      {children}
+    </a>
+  ),
+};
 
 const TypewriterMarkdown = ({ content, animate }: { content: string; animate?: boolean }) => {
   const [displayedContent, setDisplayedContent] = useState(animate ? "" : content);
@@ -37,7 +163,7 @@ const TypewriterMarkdown = ({ content, animate }: { content: string; animate?: b
     return () => clearInterval(interval);
   }, [content, animate]);
 
-  return <ReactMarkdown>{animate ? displayedContent : content}</ReactMarkdown>;
+  return <ReactMarkdown components={markdownComponents}>{animate ? displayedContent : content}</ReactMarkdown>;
 };
 
 export default function TerminalAssistant() {
@@ -48,12 +174,42 @@ export default function TerminalAssistant() {
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const [showTooltip, setShowTooltip] = useState(false);
+  const [tooltipDismissed, setTooltipDismissed] = useState(false);
 
   const initialMessage = t.ui.terminal.initialMessage;
   const activeMessages = useMemo(
     () => (messages.length === 0 ? [{ role: "ai" as const, content: initialMessage }] : messages),
     [messages, initialMessage]
   );
+
+  const dismissTooltip = useCallback(() => {
+    setShowTooltip(false);
+    setTooltipDismissed(true);
+    try { sessionStorage.setItem("sal-tooltip-seen", "1"); } catch { /* SSR guard */ }
+  }, []);
+
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem("sal-tooltip-seen") === "1") {
+        setTooltipDismissed(true);
+        return;
+      }
+    } catch { /* SSR guard */ }
+
+    const showTimer = setTimeout(() => {
+      setShowTooltip(true);
+    }, 3000);
+
+    const hideTimer = setTimeout(() => {
+      setShowTooltip(false);
+    }, 9000);
+
+    return () => {
+      clearTimeout(showTimer);
+      clearTimeout(hideTimer);
+    };
+  }, []);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -71,9 +227,10 @@ export default function TerminalAssistant() {
 
   useEffect(() => {
     if (isOpen) {
+      dismissTooltip();
       messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
     }
-  }, [activeMessages, isOpen]);
+  }, [activeMessages, isOpen, dismissTooltip]);
 
   const sendMessage = async (text: string) => {
     if (!text.trim() || isLoading) return;
@@ -143,16 +300,48 @@ export default function TerminalAssistant() {
         }`}
       />
 
-      {/* Floating Toggle Button */}
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        className={`fixed bottom-6 right-6 z-50 flex items-center justify-center p-3 sm:p-4 rounded-full bg-black dark:bg-white text-white dark:text-black shadow-lg hover:bg-accent dark:hover:bg-accent hover:text-white transition-all hover:scale-105 active:scale-95 ${
+      {/* Floating Toggle Button with Tooltip Bubble */}
+      <div
+        className={`fixed bottom-6 right-6 z-50 flex items-end gap-3 transition-all duration-300 ${
           isOpen ? "scale-0 opacity-0 pointer-events-none" : "scale-100 opacity-100 pointer-events-auto"
         }`}
-        aria-label={t.ui.terminal.openAriaLabel}
       >
-        <Terminal size={20} />
-      </button>
+        {/* Tooltip Bubble */}
+        <div
+          className={`mb-1 transition-all duration-500 ease-out origin-bottom-right ${
+            showTooltip && !tooltipDismissed
+              ? "opacity-100 translate-y-0 scale-100"
+              : "opacity-0 translate-y-2 scale-95 pointer-events-none"
+          }`}
+        >
+          <button
+            type="button"
+            onClick={() => {
+              dismissTooltip();
+              setIsOpen(true);
+            }}
+            className="relative flex items-center gap-2 px-4 py-2.5 rounded-2xl rounded-br-sm bg-black dark:bg-white text-white dark:text-black text-xs font-mono font-semibold tracking-wide shadow-xl cursor-pointer hover:bg-accent dark:hover:bg-accent hover:text-white dark:hover:text-white transition-colors whitespace-nowrap"
+          >
+            <span className="w-2 h-2 rounded-full bg-accent dark:bg-accent animate-pulse shrink-0" />
+            {t.ui.terminal.tooltipBubble}
+          </button>
+        </div>
+
+        {/* Main FAB */}
+        <div className="relative">
+          {/* Pulse Ring — visible until tooltip dismissed */}
+          {!tooltipDismissed && (
+            <span className="absolute inset-0 rounded-full bg-accent/30 dark:bg-accent/20 animate-ping pointer-events-none" style={{ animationDuration: "2s" }} />
+          )}
+          <button
+            onClick={() => setIsOpen(!isOpen)}
+            className="relative flex items-center justify-center p-3 sm:p-4 rounded-full bg-black dark:bg-white text-white dark:text-black shadow-lg hover:bg-accent dark:hover:bg-accent hover:text-white transition-all hover:scale-105 active:scale-95"
+            aria-label={t.ui.terminal.openAriaLabel}
+          >
+            <Terminal size={20} />
+          </button>
+        </div>
+      </div>
 
       {/* Terminal Drawer */}
       <div
@@ -231,9 +420,17 @@ export default function TerminalAssistant() {
                 }`}
               >
                 {msg.role === "ai" ? (
-                  <div className="prose prose-sm prose-invert max-w-none">
-                    <TypewriterMarkdown content={msg.content} animate={msg.animate} />
-                  </div>
+                  <>
+                    <div className="prose prose-sm prose-invert max-w-none">
+                      <TypewriterMarkdown content={msg.content} animate={msg.animate} />
+                    </div>
+                    <AssistantContactCard
+                      cvUrl={t.systemConfig.cvUrl}
+                      email={t.systemConfig.email}
+                      linkedin={t.systemConfig.linkedin}
+                      t={t}
+                    />
+                  </>
                 ) : (
                   <span className="whitespace-pre-wrap">{msg.content}</span>
                 )}

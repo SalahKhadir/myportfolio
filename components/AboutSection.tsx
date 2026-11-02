@@ -24,9 +24,9 @@ interface AboutSectionProps {
 }
 
 export default function AboutSection({ showCvDownload = false, showStats = false }: AboutSectionProps) {
-  const { t, language } = useLanguage();
-  const { profile, ui } = t;
-  const cvUrl = language === "fr" ? "/Salah_KHADIR_CV(fr).pdf" : "/Salah_KHADIR_CV(en).pdf";
+  const { t } = useLanguage();
+  const { profile, ui, systemConfig } = t;
+  const cvUrl = systemConfig.cvUrl;
 
   return (
     <div className="max-w-4xl mx-auto w-full flex flex-col items-center">

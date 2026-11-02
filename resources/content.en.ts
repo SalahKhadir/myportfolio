@@ -8,6 +8,7 @@ export const systemConfig = {
   email: "salah.khadir@outlook.com",
   github: "https://github.com/SalahKhadir",
   linkedin: "https://linkedin.com/in/salah-khadir",
+  cvUrl: "/Salah_KHADIR_CV_en.pdf",
 };
 
 export const profile = {
@@ -444,6 +445,11 @@ export const ui = {
     name: "SAL",
     role: "Virtual Engineering Assistant",
     initialMessage: "Hello! I'm Sal, Salah's virtual engineering assistant. Ask me anything about Salah's backend systems, DevOps architecture, or internship availability.",
+    downloadCv: "Download CV (PDF)",
+    downloadCvLabel: "PDF • 1 Page",
+    emailCopied: "Copied!",
+    copyEmailAria: "Copy email address",
+    linkedInLabel: "LinkedIn",
     openingBash: "Opening full bash environment...",
     systemError: "System error. Please try again.",
     connectionFailed: "Connection failed. Assistant offline.",
@@ -452,6 +458,7 @@ export const ui = {
     processing: "Processing...",
     inputPlaceholder: "Ask Sal about Salah's backend, cloud, or projects...",
     openAriaLabel: "Open Sal - Virtual Engineering Assistant",
+    tooltipBubble: "Ask Sal anything ↗",
     inquiryTitle: "Inquiry Topics",
     quickPrompts: {
       whoIsSalahLabel: "Who is Salah?",
