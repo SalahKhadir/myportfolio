@@ -218,6 +218,7 @@ export default function ClientExperience() {
                   key={idx}
                   cert={cert}
                   issuerLabel={ui.experience.issuer}
+                  verifyLabel={ui.experience.verifyCredential}
                 />
               ))}
             </div>
