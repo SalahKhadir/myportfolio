@@ -1,3 +1,5 @@
+import type { Architecture } from "./types";
+
 export const systemConfig = {
   status: "AVAILABLE FOR PFE (FEB 2027)",
   focus: "DevOps & Backend Systems",
@@ -25,90 +27,182 @@ export const profile = {
   ]
 };
 
-export const architectures = [
+export const architectures: Architecture[] = [
   {
-    index: "01.",
+    index: "01",
     category: "ENTERPRISE IT INCIDENT MANAGEMENT & SERVICE DESK",
     title: "TicketHub",
     client: "Completed Monorepo",
-    description: "TicketHub provides structured incident resolution for IT support operations. Decoupled Spring Boot 3 and Next.js architecture replacing client polling with an asynchronous HTTP/1.1 Server-Sent Events (SSE) notification stream, maintaining persistent single-connection updates per client. Features an automated SlaMonitoringService running scheduled cron sweeps against strict priority-based resolution deadlines, paired with multi-tier RBAC (Client, Technician, Admin) guarded by stateless JWT authentication and Spring Security filters.",
+    description: "TicketHub handles IT support incidents from submission to resolution. A Spring Boot API and a Next.js frontend share one monorepo, with separate workspaces for clients, technicians, and admins. Server-Sent Events push ticket updates to the browser over a single open connection, so clients never poll. Critical tickets get a two-hour SLA deadline, and a scheduled job checks every minute for those about to miss it.",
     image: "/assets/projects/tickethub.webp",
-    stack: ["SPRING BOOT 3", "NEXT.JS (APP ROUTER)", "POSTGRESQL/MYSQL", "SPRING DATA JPA", "SERVER-SENT EVENTS (SSE)", "GITHUB ACTIONS CI"],
+    github: "https://github.com/SalahKhadir/tickethub-monorepo",
+    stack: ["SPRING BOOT 4", "JAVA 17", "NEXT.JS 16", "MYSQL", "SPRING SECURITY", "SERVER-SENT EVENTS", "GITHUB ACTIONS"],
     coreFeatures: [
-      "Async Server-Sent Events (SSE) stream eliminating redundant HTTP polling overhead",
-      "Scheduled background cron workers for automated SLA breach tracking and escalation",
-      "Role-Based Access Control (Admin/Tech/Client) backed by Spring Security & JWT"
+      "Real-time notifications over Server-Sent Events, with a heartbeat to keep connections alive",
+      "Scheduled SLA monitoring that flags tickets within 15 minutes of their deadline",
+      "Stateless JWT authentication with role checks on every protected endpoint"
     ]
   },
   {
-    index: "02.",
+    index: "02",
+    category: "LOCAL-FIRST DENTAL PRACTICE MANAGEMENT",
+    title: "Sijilmassa Dental",
+    client: "Pilot Release",
+    description: "Sijilmassa Dental manages a Moroccan dental practice without sending patient data to the cloud. The dentist's computer hosts the application and its database, and the front desk connects from a browser over the clinic's private network. The Spring Boot modular monolith covers patient records, scheduling, consultations, prescriptions, billing, and CNSS/CNOPS insurance forms. It is currently a pilot release tested on fictional data.",
+    image: "/assets/projects/sijilmassa-dental.webp",
+    github: "https://github.com/SalahKhadir/sijilmassa-dental",
+    stack: ["SPRING BOOT 4", "JAVA 21", "POSTGRESQL", "FLYWAY", "NEXT.JS 16", "SPRING SECURITY", "DOCKER", "CADDY"],
+    coreFeatures: [
+      "Server-side separation between dentist and front-desk access, with sessions and CSRF protection",
+      "Payment ledger in integer centimes, and A5 PDFs for invoices and prescriptions",
+      "Windows 11 deployment with Docker, HTTPS through Caddy, and GPG-encrypted backups"
+    ]
+  },
+  {
+    index: "03",
+    category: "DEEP LEARNING & DEEPFAKE DETECTION",
+    title: "MédiaTrace",
+    client: "Academic Project",
+    description: "MédiaTrace checks images and short videos for signs of deepfake manipulation. Built with a teammate for the Deep Learning module at EMSI Rabat, it runs entirely on CPU: a pretrained GenD model scores images, and a Vision Transformer scores up to 12 frames per video. FastAPI validates and decodes the media, and the Next.js interface shows the Real and Fake scores with the timestamps analyzed.",
+    image: "/assets/projects/mediatrace.webp",
+    github: "https://github.com/SalahKhadir/Deepfake-Detection",
+    stack: ["PYTORCH", "TRANSFORMERS", "FASTAPI", "NEXT.JS 16", "FFMPEG", "DOCKER", "GITHUB ACTIONS"],
+    coreFeatures: [
+      "82% accuracy on a held-out set of 50 face-swap images from the HiDF dataset",
+      "Model files pinned by SHA-256 and verified before they are loaded",
+      "CI covering linting, type checks, backend tests, and Docker Compose integration"
+    ]
+  },
+  {
+    index: "04",
+    category: "MUSIC NON-PROFIT & INDEPENDENT LABEL",
+    title: "Sounds of Morocco",
+    client: "Live / Deployed",
+    description: "The official website of Sounds of Morocco, a Moroccan non-profit dedicated to music, culture, and artistic development. I rebuilt it from scratch in late 2026 with a new visual identity, replacing the earlier Strapi-based version. It presents the team and partners, publishes the SOM Journal, and lets artists submit their demos directly to the label.",
+    image: "/assets/projects/soundsofmorocco-v2.webp",
+    github: "https://github.com/SalahKhadir/som",
+    live: "https://www.soundsofmorocco.com",
+    stack: ["NEXT.JS 16", "REACT 19", "TYPESCRIPT", "TAILWIND CSS 4", "MOTION", "RESEND", "VERCEL"],
+    coreFeatures: [
+      "Demo submissions validated on the server and emailed through Resend, protected against duplicates",
+      "SOM Journal, with artist features and the SOM RADAR series",
+      "Scroll-driven storytelling, animated page transitions, and a 3D team carousel"
+    ]
+  },
+  {
+    index: "05",
     category: "DIGITAL LIBRARY & AI READING ASSISTANT",
     title: "BibloNova",
     client: "Completed Monorepo",
-    description: "BibloNova pairs enterprise Java services with interactive AI capabilities via a decoupled React monorepo and Spring Boot REST API. Features a containerized 3-tier topology (Spring Boot, MySQL 8, Nginx reverse proxy) isolated in dedicated Docker Compose bridge networks. Integrates Google Gemini API constrained by token-bounded context windows and sanitized payload schemas for semantic query answering, secured by stateless JWT authentication separating admin inventory and reader catalog privileges.",
+    description: "BibloNova is a digital library built with a teammate, combining a Spring Boot API with a React frontend. Readers browse the catalog, read books in the browser, and keep their favorites and reading history. A Gemini assistant answers questions using the catalog's titles as context and suggests books based on each reader's favorites. Admins manage the collection and follow usage from an analytics dashboard.",
     image: "/assets/projects/BibloNova.webp",
-    stack: ["SPRING BOOT 3", "JAVA 17", "REACT (VITE)", "MYSQL", "SPRING SECURITY", "DOCKER", "NGINX", "GOOGLE GEMINI API"],
+    github: "https://github.com/SalahKhadir/BibloNova",
+    stack: ["SPRING BOOT 3", "JAVA 17", "REACT (VITE)", "MYSQL", "SPRING SECURITY", "DOCKER", "GOOGLE GEMINI API"],
     coreFeatures: [
-      "Gemini-powered semantic querying constrained to bounded token contexts",
-      "3-tier containerized deployment (Spring Boot / MySQL / Nginx) on isolated Docker bridge networks",
-      "Strict JWT stateless auth with separated admin inventory and reader catalog privileges"
+      "Gemini recommendations checked against the catalog, so only available books are suggested",
+      "JWT authentication with separate reader and admin permissions",
+      "Docker Compose setup for the backend and frontend"
     ]
   },
   {
-    index: "03.",
-    category: "CULTURAL MEDIA & MUSIC STREAMING PLATFORM",
-    title: "Sounds of Morocco",
-    client: "Live / Deployed",
-    description: "Sounds of Morocco is a deployed cultural news and media platform documenting the modern Moroccan music landscape. Built with Next.js (App Router), it hoists a persistent HTML5 Audio context above the router tree to ensure uninterrupted continuous playback across client-side route transitions. Backed by a headless Strapi CMS on PostgreSQL delivering modular JSON payloads cached via Next.js ISR, with a Cloudinary CDN pipeline for on-the-fly audio streaming and responsive image optimization.",
-    image: "/assets/projects/soundsofmorocco.webp",
-    stack: ["NEXT.JS (APP ROUTER)", "STRAPI CMS", "POSTGRESQL (SUPABASE)", "TAILWIND CSS", "CLOUDINARY", "VERCEL"],
-    coreFeatures: [
-      "Global React Audio Context preserving seamless playback across route navigations",
-      "Headless CMS on PostgreSQL serving structured content via Next.js ISR caching",
-      "Cloudinary media pipeline optimizing high-bitrate streaming and responsive media delivery"
-    ]
-  },
-  {
-    index: "04.",
-    category: "GEOSPATIAL ANALYTICS & DATA MANIPULATION",
-    title: "GeoLocation Utility",
-    client: "Completed Script Environment",
-    description: "A high-performance Python geospatial computing environment engineered for large-scale location queries and coordinate transformations. Implements vectorized Haversine distance computations using NumPy arrays and Narwhals dataframes, replacing nested Python loops (O(N²)) with O(N) vectorized matrix operations. Enables sub-10ms spatial proximity queries across thousands of geospatial coordinate points while enforcing memory-mapped columnar evaluation that avoids intermediate dataframe copy allocations.",
-    image: "/assets/projects/geolocation.webp",
-    stack: ["PYTHON", "NUMPY", "NARWHALS", "PANDAS"],
-    coreFeatures: [
-      "Vectorized Haversine geometric algorithms operating in O(N) vectorized matrix operations",
-      "Sub-10ms spatial proximity queries across thousands of geospatial coordinate points",
-      "Columnar execution via Narwhals/NumPy eliminating redundant memory-copy overhead"
-    ]
-  },
-  {
-    index: "05.",
-    category: "AUTOMATED RESUME SCREENING & HR CHATBOT",
+    index: "06",
+    category: "DOCUMENT ANALYSIS & HR CHATBOT",
     title: "Enterprise HR AI Assistant",
     client: "Completed Monorepo",
-    description: "Engineered during a software engineering internship, this corporate AI assistant streamlines HR workflows and resume screening. Built using FastAPI async endpoints and React, the service ingests documents (PDF/DOCX) using chunked text extraction schemas before Gemini embedding and contextual retrieval. Incorporates session-isolated chat memory keeping context within prompt limits and a custom sliding-window token-bucket rate limiter middleware, containerized with FastAPI and Nginx reverse proxy.",
+    description: "Built during my internship at Compagnie Générale Immobilière (CGI), this assistant answers questions and analyzes PDF documents and CVs with the Gemini API. Signed-in users keep their conversation history and can ask follow-up questions about the documents they uploaded. Access to the company's CV folder is restricted to authorized accounts.",
     image: "/assets/projects/ai-chatbot.webp",
-    stack: ["FASTAPI", "PYTHON", "GOOGLE GEMINI SDK", "SQLALCHEMY", "REACT (VITE)", "DOCKER", "NGINX"],
+    github: "https://github.com/SalahKhadir/ChatBot",
+    stack: ["FASTAPI", "PYTHON", "GOOGLE GEMINI SDK", "SQLALCHEMY", "MYSQL", "REACT (VITE)"],
     coreFeatures: [
-      "Sliding-window token bucket middleware enforcing strict rate limits per IP",
-      "Chunked document extraction pipeline feeding Google Gemini SDK with clean payloads",
-      "Containerized FastAPI + Nginx reverse proxy architecture for concurrent request handling"
+      "Analysis of several PDFs at once, with the document context kept between questions",
+      "JWT authentication and permission checks on the restricted CV folder",
+      "Daily request and file limits per IP address"
     ]
   },
   {
-    index: "06.",
-    category: "URBAN WASTE MANAGEMENT & ECOLOGICAL REPORTING",
+    index: "07",
+    category: "SERVERLESS INVOICE GENERATOR",
+    title: "Sijilmassa Invoice",
+    client: "Live / Deployed",
+    description: "A focused invoicing tool for a dental practice that produces branded, print-ready A5 invoices. There is no backend and no database: the PDF is generated on the user's device, and patient data stays in the browser tab until it is closed. The preview, download, and print actions all use the same generated file, so what the dentist sees is what gets printed.",
+    image: "/assets/projects/sijilmassa-invoice.webp",
+    github: "https://github.com/SalahKhadir/kaoutar_facturation",
+    live: "https://sijilmassa-facturation.vercel.app",
+    stack: ["NEXT.JS", "TYPESCRIPT", "REACT HOOK FORM", "ZOD", "PDF-LIB", "TAILWIND CSS", "VERCEL"],
+    coreFeatures: [
+      "Automatic pagination based on exact font metrics, with no truncated treatments",
+      "Totals calculated in integer centimes and written out in French words",
+      "Automated tests on invoices of up to 30 treatments"
+    ]
+  },
+  {
+    index: "08",
+    category: "ELECTRONIC WASTE COLLECTION & TRACEABILITY",
     title: "EcoTrace",
     client: "Completed Monorepo",
-    description: "EcoTrace coordinates urban environmental irregularity reporting between citizens and municipal authorities. Built with Django REST Framework and MySQL, the backend enforces 3 isolated user tiers (Citizen reporter, Field operator, Municipal supervisor) guarded by JWT authentication. Features an asynchronous multi-part media upload pipeline enforcing strict MIME validation and 5MB payload limits with Pillow, backed by indexed spatial coordinate fields and foreign-key constraints in MySQL validated by automated GitHub Actions CI.",
+    description: "EcoTrace follows electronic waste from the collection request to its final processing. Individuals and companies submit requests with photos, logistics managers plan the collections, transporters confirm the pickups, and technicians record how the waste was treated. Each of the six roles has its own dashboard, backed by a Django REST API and MySQL.",
     image: "/assets/projects/ecotrace.webp",
-    stack: ["DJANGO", "DJANGO REST FRAMEWORK", "REACT", "MYSQL", "JWT AUTH", "PILLOW", "GITHUB ACTIONS"],
+    github: "https://github.com/SalahKhadir/ecotrace-pfa",
+    stack: ["DJANGO 4", "DJANGO REST FRAMEWORK", "REACT 18", "MYSQL", "JWT AUTH", "GITHUB ACTIONS"],
     coreFeatures: [
-      "3-tier role isolation schema (Reporter / Operator / Supervisor) via JWT authentication",
-      "Multi-part media upload pipeline enforcing 5MB payloads and MIME validation with Pillow",
-      "Automated GitHub Actions CI validating linting, database migrations, and unit tests"
+      "Six user roles with dedicated dashboards and JWT authentication",
+      "Traceability from collection request to waste treatment, with before and after photos",
+      "GitHub Actions CI running the database migrations against MySQL 8"
     ]
+  },
+  {
+    index: "09",
+    category: "GEOSPATIAL SEARCH WITH MONGODB",
+    title: "GeoLocation",
+    client: "Completed Application",
+    description: "A Streamlit application that finds restaurants near a chosen accommodation. It uses MongoDB geospatial queries to sort results by distance within a radius the user can adjust from 0.5 to 5 km. Results appear in a table and as color-coded markers on an interactive map.",
+    image: "/assets/projects/geolocation.webp",
+    github: "https://github.com/SalahKhadir/GeoLocation",
+    stack: ["PYTHON", "STREAMLIT", "MONGODB", "PYMONGO", "PANDAS"],
+    coreFeatures: [
+      "Proximity search with MongoDB's $near operator on GeoJSON coordinates",
+      "Search by accommodation name or from a predefined list",
+      "Interactive map with a color legend for each restaurant"
+    ]
+  }
+];
+
+export const moreProjects = [
+  {
+    title: "SkillSync",
+    description: "Recruitment platform with job postings, applications, and interview scheduling.",
+    stack: ["REACT", "PYTHON", "MYSQL"],
+    github: "https://github.com/SalahKhadir/SkillSync"
+  },
+  {
+    title: "Connect4FX",
+    description: "Connect 4 game with three AI levels, using minimax with alpha-beta pruning.",
+    stack: ["JAVA 17", "JAVAFX", "MAVEN"],
+    github: "https://github.com/SalahKhadir/JavaFX-Connect4"
+  },
+  {
+    title: "Pharmacy Management System",
+    description: "Desktop app for pharmacy stock, sales, and PDF bills, with admin and pharmacist roles.",
+    stack: ["JAVA SWING", "MYSQL"],
+    github: "https://github.com/SalahKhadir/Pharmacy-Management-System"
+  },
+  {
+    title: "Spotify Toolkit",
+    description: "Desktop app to sort and clean up Spotify playlists.",
+    stack: ["PYTHON", "PYQT5", "SPOTIFY API"],
+    github: "https://github.com/SalahKhadir/SpotifyManager"
+  },
+  {
+    title: "CarRental",
+    description: "Vehicle rental website with reservations and an admin dashboard.",
+    stack: ["LARAVEL", "PHP", "MYSQL"],
+    github: "https://github.com/SalahKhadir/CarRental"
+  },
+  {
+    title: "Football Tournament Manager",
+    description: "Command-line app to run a tournament from the group stage to the final.",
+    stack: ["C++", "CMAKE"],
+    github: "https://github.com/SalahKhadir/Gestion-Tournament"
   }
 ];
 
@@ -172,12 +266,12 @@ export const experience = [
     company: "Compagnie Générale Immobilière (CGI)",
     location: "Rabat, Morocco",
     summary:
-      "Engineered an automated HR recruitment assistant for candidate parsing, profile scoring, and intelligent position matching.",
+      "Developed a React/FastAPI chatbot with MySQL persistence for PDF and CV analysis through the Gemini API.",
     metrics: [
-      "Implemented intent classification and RAG pipeline over job offer corpus to automate candidate matching.",
-      "Significantly reduced manual screening overhead for HR talent acquisition.",
+      "Implemented JWT authentication, conversation history, and document-context follow-up questions.",
+      "Added permission checks for a restricted CV folder.",
     ],
-    stack: ["FastAPI", "React", "Python", "MySQL", "Google Gemini API", "RAG"],
+    stack: ["FastAPI", "React", "Python", "MySQL", "Google Gemini API"],
   },
   {
     period: "Apr 2024",
@@ -185,9 +279,9 @@ export const experience = [
     company: "Agence du Bassin Hydraulique Guir-Ziz-Rheris",
     location: "Errachidia, Morocco",
     summary:
-      "Developed a centralized management platform for water police field patrols and infraction tracking across multiple provinces.",
+      "Developed a water-police inspection management application with Laravel API endpoints and a React interface, covering provinces, communes, and inspectors.",
     metrics: [
-      "Designed multi-role RBAC REST API and operational dashboard streamlining field operations.",
+      "Implemented inspection entry and consultation, with input validation and database persistence for records, locations, and related actions.",
     ],
     stack: ["Laravel", "React", "REST API", "MySQL"],
   },
@@ -199,18 +293,24 @@ export const certifications = [
     code: "1Z0-1109-26",
     issuer: "Oracle",
     type: "Professional Certification",
+    date: "Sep 2026",
+    url: "https://catalog-education.oracle.com/ords/certview/sharebadge?id=E898E261D53AF98BACCAE7E0A52DCE24CA22BA5C837E20000DA4272EA84AFC98",
   },
   {
     title: "OCI Architect Professional",
     code: "1Z0-997-26",
     issuer: "Oracle",
     type: "Professional Certification",
+    date: "Oct 2026",
+    url: "https://catalog-education.oracle.com/ords/certview/sharebadge?id=AF15B6554B168A5264CFC911CBAEA7E5521D4D5DC8E7DAC3DE60D3872A7F3A57",
   },
   {
     title: "Java SE 17 Developer",
     code: "1Z0-829",
     issuer: "Oracle",
     type: "Professional Certification",
+    date: "Nov 2026",
+    url: "https://catalog-education.oracle.com/ords/certview/sharebadge?id=A7497453E3609DD942CFEEFC5B3522FEFBFE57C0F69E0654E6954D5CE540F12E",
   },
 ];
 
@@ -311,10 +411,10 @@ export const ui = {
       certificationsLabel: "Professional Certifications",
       certificationsSub: "Oracle Cloud & Java SE 17",
 
-      systemsBuiltCount: 5,
+      systemsBuiltCount: 9,
       systemsBuiltSuffix: "+",
       systemsBuiltLabel: "Full-Stack & Cloud Systems Built",
-      systemsBuiltSub: "TicketHub, BibloNova, Spring Boot & React",
+      systemsBuiltSub: "TicketHub, Sijilmassa Dental, MédiaTrace",
 
       securityCount: 100,
       securitySuffix: "%",
@@ -347,7 +447,9 @@ export const ui = {
   },
   card: {
     viewSystemSpecs: "View System Specs \u2192",
-    systemSchematic: "SYSTEM SCHEMATIC:"
+    systemSchematic: "SYSTEM SCHEMATIC:",
+    sourceCode: "Source Code",
+    liveSite: "Live Site"
   },
   services: {
     exploreCapability: "Explore Capability \u2192"
@@ -377,7 +479,9 @@ export const ui = {
   architectures: {
     tagline: "// PRODUCTION PLATFORMS",
     title: "ENGINEERED SYSTEMS",
-    description: "High-throughput backend microservices, automated CI/CD delivery pipelines, and intelligent retrieval platforms engineered for resilience and scale."
+    description: "High-throughput backend microservices, automated CI/CD delivery pipelines, and intelligent retrieval platforms engineered for resilience and scale.",
+    moreTitle: "More on GitHub",
+    moreDescription: "Smaller projects and coursework, with source code."
   },
   experience: {
     tagline: "// PROFESSIONAL EXPERIENCE",
@@ -386,7 +490,7 @@ export const ui = {
     careerTimeline: "CAREER TIMELINE",
     certifications: "CERTIFICATIONS",
     issuer: "ISSUER:",
-    verifiedCredential: "VERIFIED CREDENTIAL",
+    verifyCredential: "Verify credential",
     education: "EDUCATION"
   },
   capabilities: {
@@ -466,7 +570,7 @@ export const ui = {
       whoIsSalahPrompt: "Who is Salah Khadir and what is his engineering background?",
 
       stackLabel: "Backend & DevOps Stack",
-      stackDesc: "Spring Boot 3, Docker, Kubernetes & Linux",
+      stackDesc: "Spring Boot, Docker, Kubernetes & Linux",
       stackPrompt: "What backend and DevOps technologies does Salah use?",
 
       certificationsLabel: "Cloud & Java Certs",

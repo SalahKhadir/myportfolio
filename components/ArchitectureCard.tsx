@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
+import { FaGithub } from "react-icons/fa";
 import { useLanguage } from "./LanguageContext";
 
 interface ArchitectureCardProps {
@@ -11,6 +13,8 @@ interface ArchitectureCardProps {
   image: string;
   stack: string[];
   coreFeatures: string[];
+  github: string;
+  live?: string;
   isEven?: boolean;
   priority?: boolean;
 }
@@ -23,6 +27,8 @@ export default function ArchitectureCard({
   image,
   stack,
   coreFeatures,
+  github,
+  live,
   isEven = false,
   priority = false,
 }: ArchitectureCardProps) {
@@ -96,6 +102,31 @@ export default function ArchitectureCard({
             </li>
           ))}
         </ul>
+
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-4 pt-2">
+          <a
+            href={github}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${ui.card.sourceCode}: ${title}`}
+            className="btn-link py-2 font-bold"
+          >
+            <FaGithub className="w-4 h-4" aria-hidden="true" />
+            {ui.card.sourceCode}
+          </a>
+          {live && (
+            <a
+              href={live}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${ui.card.liveSite}: ${title}`}
+              className="btn-link py-2 font-bold"
+            >
+              {ui.card.liveSite}
+              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+            </a>
+          )}
+        </div>
       </div>
     </article>
   );

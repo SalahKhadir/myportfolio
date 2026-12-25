@@ -18,6 +18,7 @@ import ServicesSection from "@/components/ServicesSection";
 import FaqSection from "@/components/FaqSection";
 import ContactForm from "@/components/ContactForm";
 import FadeInView from "@/components/FadeInView";
+import StickyCard from "@/components/StickyCard";
 import { useLanguage } from "@/components/LanguageContext";
 
 const techLogos = [
@@ -95,10 +96,10 @@ export default function HomePage() {
           
           <div className="flex flex-col gap-12 relative">
             {architectures.slice(0, 2).map((arch, idx) => (
-              <div
+              <StickyCard
                 key={arch.index}
-                className="sticky top-24 z-10 bg-white/95 dark:bg-[#0c0c0e]/95 backdrop-blur-md rounded-3xl p-6 sm:p-10 border border-gray-200/80 dark:border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.08)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)] transition-all"
-                style={{ top: `calc(5rem + ${idx * 24}px)` }}
+                className="bg-white/95 dark:bg-[#0c0c0e]/95 backdrop-blur-md rounded-3xl p-6 sm:p-10 border border-gray-200/80 dark:border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.08)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)] transition-all"
+                top={`calc(5rem + ${idx * 24}px)`}
               >
                 <ArchitectureCard 
                   index={arch.index}
@@ -108,9 +109,11 @@ export default function HomePage() {
                   image={arch.image}
                   stack={arch.stack}
                   coreFeatures={arch.coreFeatures}
+                  github={arch.github}
+                  live={arch.live}
                   isEven={idx % 2 !== 0}
                 />
-              </div>
+              </StickyCard>
             ))}
           </div>
         </FadeInView>
