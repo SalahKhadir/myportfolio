@@ -153,11 +153,11 @@ export default function Hero() {
       </div>
 
       {/* Main Centered Stage */}
-      <div className="relative w-full max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-center md:h-[85vh] md:min-h-[640px] pt-24 md:pt-0">
+      <div className="relative w-full max-w-7xl lg:max-w-none mx-auto flex flex-col lg:flex-row items-center justify-center lg:h-[85vh] lg:min-h-[640px] pt-24 lg:pt-0">
 
-        {/* 1. Portrait Cut-out Layer */}
+        {/* 1. Portrait Cut-out Layer: on large screens its right shoulder (86% of the image) ends at 32vw, left of the headline */}
         <div 
-          className="relative md:absolute order-1 md:order-none bottom-0 md:-left-8 lg:-left-14 xl:-left-68 z-0 md:z-20 pointer-events-none select-none w-full max-w-[300px] sm:max-w-[360px] md:max-w-none md:w-[440px] lg:w-[500px] xl:w-[750px] mx-auto flex items-end justify-center -mb-10 md:mb-0"
+          className="relative lg:absolute order-1 lg:order-none bottom-0 lg:[--portrait:min(52vw,750px,84svh)] lg:left-[calc(32vw-0.86*var(--portrait))] z-0 pointer-events-none select-none w-full max-w-[300px] sm:max-w-[360px] lg:max-w-none lg:w-(--portrait) mx-auto lg:mx-0 flex items-end justify-center -mb-10 lg:mb-0"
         >
           <div 
             ref={portraitRef} 
@@ -168,8 +168,8 @@ export default function Hero() {
               alt={profile.name}
               width={660}
               height={900}
-              sizes="(max-width: 640px) 300px, (max-width: 1024px) 500px, 750px"
-              className="w-full h-auto object-contain object-bottom drop-shadow-2xl mix-blend-multiply dark:mix-blend-lighten opacity-93 brightness-100 contrast-110 [mask-image:linear-gradient(to_top,transparent_0%,black_20%)] md:[mask-image:linear-gradient(to_top,transparent_0%,black_15%)]"
+              sizes="(max-width: 640px) 300px, (max-width: 1023px) 360px, 750px"
+              className="w-full h-auto object-contain object-bottom drop-shadow-2xl mix-blend-multiply dark:mix-blend-lighten opacity-93 brightness-100 contrast-110 [mask-image:linear-gradient(to_top,transparent_0%,black_20%)] lg:[mask-image:linear-gradient(to_top,transparent_0%,black_15%)]"
               priority
               fetchPriority="high"
             />
@@ -181,7 +181,7 @@ export default function Hero() {
           variants={containerVariants}
           initial="hidden"
           animate="visible"
-          className="relative z-10 w-full max-w-6xl mx-auto flex flex-col items-center justify-center text-center px-4 order-2 md:order-none pb-20 md:pb-0"
+          className="relative z-10 w-full max-w-6xl lg:w-auto lg:max-w-none lg:flex-1 mx-auto lg:ml-[33vw] lg:mr-[6vw] flex flex-col items-center justify-center text-center px-4 lg:px-0 order-2 lg:order-none pb-20 lg:pb-0"
         >
           {/* Greeting */}
           <motion.p variants={itemVariants} className="text-gray-600 dark:text-gray-300 text-lg md:text-2xl font-sans tracking-wide flex flex-wrap items-center justify-center gap-x-2 gap-y-3">
@@ -193,7 +193,7 @@ export default function Hero() {
           </motion.p>
 
           {/* Main Display Headline */}
-          <motion.h1 variants={itemVariants} className="font-accent mt-4 text-[clamp(44px,11vw,185px)] md:text-[clamp(64px,12.5vw,185px)] leading-[0.88] tracking-tight uppercase text-black dark:text-white whitespace-normal md:whitespace-nowrap select-none">
+          <motion.h1 variants={itemVariants} className="font-accent mt-4 text-[clamp(44px,11vw,185px)] lg:text-[clamp(64px,10vw,185px)] leading-[0.88] tracking-tight uppercase text-black dark:text-white whitespace-normal lg:whitespace-nowrap select-none">
             {profile.titlePrimary}
             <br />
             {profile.titleSecondary}

@@ -57,9 +57,9 @@ export default function HomePage() {
       <Navbar />
       <main className="relative">
         {/* Sticky Hero Curtain */}
-        <div className="sticky top-0 z-0">
+        <StickyCard top="0px" gap="0px" className="z-0">
           <Hero />
-        </div>
+        </StickyCard>
         
         {/* Foreground Content Sliding Over Hero */}
         <div className="relative z-10 bg-white dark:bg-[#0a0a0a] shadow-[0_-20px_50px_rgba(0,0,0,0.1)] dark:shadow-[0_-20px_50px_rgba(0,0,0,0.5)]">
@@ -95,10 +95,10 @@ export default function HomePage() {
           </div>
           
           <div className="flex flex-col gap-12 relative">
-            {architectures.slice(0, 2).map((arch, idx) => (
+            {architectures.slice(0, 3).map((arch, idx) => (
               <StickyCard
                 key={arch.index}
-                className="bg-white/95 dark:bg-[#0c0c0e]/95 backdrop-blur-md rounded-3xl p-6 sm:p-10 border border-gray-200/80 dark:border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.08)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)] transition-all"
+                className="z-10 bg-white/95 dark:bg-[#0c0c0e]/95 backdrop-blur-md rounded-3xl p-6 sm:p-10 border border-gray-200/80 dark:border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.08)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)] transition-all"
                 top={`calc(5rem + ${idx * 24}px)`}
               >
                 <ArchitectureCard 

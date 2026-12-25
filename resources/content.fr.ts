@@ -23,7 +23,8 @@ export const profile = {
     "Étudiant en dernière année d'ingénierie logicielle à l'EMSI Rabat, spécialisé en Développement Digital et Systèmes d'Information. Ma pratique de l'ingénierie se concentre sur la conception de *services backend modulaires et résilients* et l'automatisation de *pipelines de livraison cloud-native*.",
     "J'aborde l'ingénierie logicielle avec une double focalisation sur *l'architecture côté serveur* et *la sécurité opérationnelle*. Sur la couche application, je conçois des API structurées et des flux de traitement de données en utilisant *Spring Boot et FastAPI*, en priorisant l'intégrité relationnelle et la gestion asynchrone des événements. Sur la couche livraison, je déploie des *pipelines CI/CD automatisés* intégrant des *pratiques de sécurité shift-left*—intégrant des tests de sécurité applicative statique (SAST) et l'analyse des vulnérabilités des conteneurs pour garantir des déploiements prévisibles sans temps d'arrêt.",
     "Certifié en tant que *Développeur Oracle Java SE 17*, *Professionnel DevOps OCI* et *Professionnel Architecte OCI*, je trouve l'équilibre entre des modèles d'architecture propres et une infrastructure cloud reproductible.",
-    "Actuellement à la recherche d'un stage de Projet de Fin d'Études (PFE) de 4 à 6 mois à partir de *Février 2027*."
+    "En décembre 2026, mon équipe a terminé *deuxième de la finale AXA HackShield*, après une huitième place aux qualifications.",
+    "Actuellement à la recherche d'un stage de Projet de Fin d'Études (PFE) de 6 mois à partir de *Février 2027*."
   ]
 };
 
@@ -60,21 +61,6 @@ export const architectures: Architecture[] = [
   },
   {
     index: "03",
-    category: "DEEP LEARNING & DÉTECTION DE DEEPFAKES",
-    title: "MédiaTrace",
-    client: "Projet Académique",
-    description: "MédiaTrace recherche des signes de manipulation par deepfake dans les images et les courtes vidéos. Développée en binôme pour le module de Deep Learning à l'EMSI Rabat, l'application fonctionne entièrement sur CPU : un modèle GenD préentraîné évalue les images et un Vision Transformer analyse jusqu'à 12 images par vidéo. FastAPI valide et décode les médias, puis l'interface Next.js affiche les scores Real et Fake avec les instants analysés.",
-    image: "/assets/projects/mediatrace.webp",
-    github: "https://github.com/SalahKhadir/Deepfake-Detection",
-    stack: ["PYTORCH", "TRANSFORMERS", "FASTAPI", "NEXT.JS 16", "FFMPEG", "DOCKER", "GITHUB ACTIONS"],
-    coreFeatures: [
-      "82 % d'exactitude sur un jeu de test réservé de 50 images de face-swap issues du dataset HiDF",
-      "Fichiers de modèles identifiés par SHA-256 et vérifiés avant leur chargement",
-      "CI couvrant le linting, le typage, les tests backend et l'intégration Docker Compose"
-    ]
-  },
-  {
-    index: "04",
     category: "ASSOCIATION MUSICALE & LABEL INDÉPENDANT",
     title: "Sounds of Morocco",
     client: "En Ligne / Déployé",
@@ -87,6 +73,21 @@ export const architectures: Architecture[] = [
       "Envoi de démos validé côté serveur et transmis par e-mail via Resend, avec protection contre les doublons",
       "SOM Journal, avec des portraits d'artistes et la série SOM RADAR",
       "Narration au défilement, transitions de page animées et carrousel 3D de l'équipe"
+    ]
+  },
+  {
+    index: "04",
+    category: "DEEP LEARNING & DÉTECTION DE DEEPFAKES",
+    title: "MédiaTrace",
+    client: "Projet Académique",
+    description: "MédiaTrace recherche des signes de manipulation par deepfake dans les images et les courtes vidéos. Développée en binôme pour le module de Deep Learning à l'EMSI Rabat, l'application fonctionne entièrement sur CPU : un modèle GenD préentraîné évalue les images et un Vision Transformer analyse jusqu'à 12 images par vidéo. FastAPI valide et décode les médias, puis l'interface Next.js affiche les scores Real et Fake avec les instants analysés.",
+    image: "/assets/projects/mediatrace.webp",
+    github: "https://github.com/SalahKhadir/Deepfake-Detection",
+    stack: ["PYTORCH", "TRANSFORMERS", "FASTAPI", "NEXT.JS 16", "FFMPEG", "DOCKER", "GITHUB ACTIONS"],
+    coreFeatures: [
+      "82 % d'exactitude sur un jeu de test réservé de 50 images de face-swap issues du dataset HiDF",
+      "Fichiers de modèles identifiés par SHA-256 et vérifiés avant leur chargement",
+      "CI couvrant le linting, le typage, les tests backend et l'intégration Docker Compose"
     ]
   },
   {
@@ -230,7 +231,7 @@ export const services = [
 export const faqs = [
   {
     question: "Quand êtes-vous disponible pour votre stage PFE ?",
-    answer: "Je suis disponible à partir de Février 2027 pour un stage de Projet de Fin d'Études (PFE) à temps plein (4 à 6 mois), ouvert aux opportunités à travers le Maroc (Casablanca, Rabat) et à l'étranger."
+    answer: "Je suis disponible à partir de Février 2027 pour un stage de Projet de Fin d'Études (PFE) à temps plein (6 mois), ouvert aux opportunités à travers le Maroc (Casablanca, Rabat) et à l'étranger."
   },
   {
     question: "Quelle est votre spécialisation technique principale ?",
@@ -284,6 +285,17 @@ export const experience = [
       "Implémentation de la saisie et de la consultation des inspections, avec validation et persistance des données, des localisations et des actions associées.",
     ],
     stack: ["Laravel", "React", "REST API", "MySQL"],
+  },
+];
+
+export const competitions = [
+  {
+    period: "Déc 2026",
+    title: "AXA HackShield",
+    team: "Équipe PPN",
+    result: "2e place",
+    summary:
+      "Mon équipe est passée de la huitième place aux qualifications à la deuxième place en finale. Notre solution reliait les work items Azure DevOps aux déploiements d'infrastructure.",
   },
 ];
 
@@ -436,9 +448,9 @@ export const ui = {
     resumeCv: "Mon CV"
   },
   page: {
-    engineeredSystemsTag: "// PLATEFORMES DE PRODUCTION",
+    engineeredSystemsTag: "// PROJETS SÉLECTIONNÉS",
     engineeredSystemsTitle: "SYSTÈMES CONÇUS",
-    engineeredSystemsDesc: "Microservices backend à haut débit, pipelines de livraison CI/CD automatisés et plateformes de recherche intelligentes conçues pour la résilience et l'échelle.",
+    engineeredSystemsDesc: "Un service desk informatique, un logiciel de gestion de cabinet dentaire et le site en ligne d'une association marocaine. Le code source de chaque projet est accessible.",
     capabilitiesTag: "// DOMAINES TECHNIQUES",
     capabilitiesTitle: "COMPÉTENCES CLÉS",
     capabilitiesDesc: "Spécialisé dans les architectures de serveurs résilientes, les flux de déploiement automatisés et les pipelines de données contextuelles.",
@@ -477,17 +489,18 @@ export const ui = {
     socialDesc: "Suivez mon travail ou envoyez-moi un message sur les réseaux."
   },
   architectures: {
-    tagline: "// PLATEFORMES DE PRODUCTION",
+    tagline: "// PROJETS",
     title: "SYSTÈMES CONÇUS",
-    description: "Microservices backend à haut débit, pipelines de livraison CI/CD automatisés et plateformes de récupération intelligentes conçus pour la résilience et l'échelle.",
+    description: "Applications web issues de ma formation, de mes stages et de projets indépendants, développées principalement avec Spring Boot, FastAPI et Next.js. Le code source de chaque projet est accessible.",
     moreTitle: "Autres projets sur GitHub",
     moreDescription: "Projets plus modestes et travaux académiques, avec leur code source."
   },
   experience: {
     tagline: "// EXPÉRIENCE PROFESSIONNELLE",
     title: "PARCOURS & DIPLÔMES",
-    description: "Historique de carrière, parcours académique et certifications officielles.",
+    description: "Historique de carrière, résultats en compétition, parcours académique et certifications officielles.",
     careerTimeline: "PARCOURS PROFESSIONNEL",
+    competitions: "COMPÉTITIONS",
     certifications: "CERTIFICATIONS",
     issuer: "DÉLIVRÉ PAR :",
     verifyCredential: "Vérifier la certification",

@@ -26,6 +26,19 @@ describe("project and certification links", () => {
     expect(fr.certifications.map((c) => [c.code, c.url])).toEqual(en.certifications.map((c) => [c.code, c.url]));
   });
 
+  it("numbers projects in order and puts a live site among the three on the home page", () => {
+    expect(en.architectures.map((p) => p.index)).toEqual(en.architectures.map((_, i) => String(i + 1).padStart(2, "0")));
+    expect(en.architectures.slice(0, 3).some((p) => p.live)).toBe(true);
+  });
+
+  it("states one internship length everywhere, matching the CV", () => {
+    for (const lang of [en, fr]) {
+      const text = JSON.stringify([lang.profile, lang.faqs]);
+      expect(text).toMatch(/\b6[- ]mo/);
+      expect(text).not.toMatch(/4 (to|à) 6/);
+    }
+  });
+
   it("links each certification to its own Oracle badge", () => {
     const urls = en.certifications.map((cert) => cert.url);
     expect(new Set(urls).size).toBe(3);

@@ -5,7 +5,7 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Engineered Systems & Architectures',
   description:
-    'Production backend architectures, microservices, and automated DevSecOps pipelines built by Salah Khadir.',
+    'Projects by Salah Khadir built mostly with Spring Boot, FastAPI, and Next.js, with links to the source code and live sites.',
   alternates: {
     canonical: 'https://www.salahkhadir.codes/architectures',
   },

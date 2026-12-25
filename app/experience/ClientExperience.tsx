@@ -58,7 +58,7 @@ function renderHighlightedMetric(text: string) {
 
 export default function ClientExperience() {
   const { t } = useLanguage();
-  const { ui, experience, education, certifications } = t;
+  const { ui, experience, competitions, education, certifications } = t;
 
   const timelineRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
@@ -204,6 +204,29 @@ export default function ClientExperience() {
             ))}
           </div>
         </div>
+
+        {/* Competitions */}
+        <FadeInView className="mb-32">
+          <h2 className="text-4xl md:text-5xl font-accent uppercase tracking-tight mb-12">{ui.experience.competitions}</h2>
+          {competitions.map((competition) => (
+            <article
+              key={competition.title}
+              className="flex flex-col md:flex-row md:items-center gap-6 md:gap-12 p-6 sm:p-8 rounded-2xl border border-gray-alt/20 hover:border-accent transition-colors"
+            >
+              <p className="font-accent text-5xl md:text-6xl uppercase text-accent shrink-0">{competition.result}</p>
+              <div>
+                <div className="flex flex-col md:flex-row md:items-baseline gap-2 md:gap-4 mb-3">
+                  <h3 className="text-2xl font-bold dark:text-white">{competition.title}</h3>
+                  <span className="self-start font-mono text-[10px] uppercase tracking-widest text-gray-500 bg-gray-alt/10 px-2 py-1 rounded">
+                    {competition.period}
+                  </span>
+                </div>
+                <p className="font-mono text-xs uppercase tracking-widest text-accent font-bold mb-4">{competition.team}</p>
+                <p className="text-gray-600 dark:text-gray-300 font-light leading-relaxed max-w-3xl">{competition.summary}</p>
+              </div>
+            </article>
+          ))}
+        </FadeInView>
 
         <div className="grid md:grid-cols-2 gap-16 lg:gap-24">
           {/* Certifications */}
