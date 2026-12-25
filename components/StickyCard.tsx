@@ -5,12 +5,14 @@ import { ReactNode, useEffect, useRef } from "react";
 interface StickyCardProps {
   /** CSS length at which a card that fits the viewport sticks. */
   top: string;
+  /** Space kept below a card taller than the viewport, for the floating assistant button. */
+  gap?: string;
   className?: string;
   children: ReactNode;
 }
 
-/** Stacking card that scrolls to its own bottom edge before sticking when it is taller than the viewport, leaving room for the floating assistant button. */
-export default function StickyCard({ top, className = "", children }: StickyCardProps) {
+/** Sticky block that scrolls to its own bottom edge before sticking when it is taller than the viewport, so nothing in it gets covered. */
+export default function StickyCard({ top, gap = "6rem", className = "", children }: StickyCardProps) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -26,8 +28,8 @@ export default function StickyCard({ top, className = "", children }: StickyCard
   return (
     <div
       ref={ref}
-      className={`sticky z-10 ${className}`}
-      style={{ top: `min(${top}, calc(100svh - var(--card-height, 0px) - 6rem))` }}
+      className={`sticky ${className}`}
+      style={{ top: `min(${top}, calc(100svh - var(--card-height, 0px) - ${gap}))` }}
     >
       {children}
     </div>

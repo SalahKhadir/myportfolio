@@ -23,7 +23,8 @@ export const profile = {
     "Final-year Software Engineering student at EMSI Rabat specializing in Digital Development and Information Systems. My engineering practice focuses on designing *modular, resilient backend services* and automating *cloud-native delivery pipelines*.",
     "I approach software engineering with a dual focus on *server-side architecture* and *operational security*. On the application layer, I design structured APIs and data processing workflows using *Spring Boot and FastAPI*, prioritizing relational integrity and asynchronous event handling. On the delivery layer, I implement *automated CI/CD pipelines* embedded with *shift-left security practices*—integrating static application testing and container vulnerability scanning to guarantee predictable, zero-downtime rollouts.",
     "Certified as an *Oracle Certified Java SE 17 Developer*, *OCI DevOps Professional*, and *OCI Architect Professional*, I balance clean architectural patterns with reproducible cloud infrastructure.",
-    "Currently seeking a 4 to 6-month End-of-Studies (PFE) internship starting *February 2027*."
+    "In December 2026, my team finished *second in the AXA HackShield final*, after placing eighth in the qualifiers.",
+    "Currently seeking a 6-month End-of-Studies (PFE) internship starting *February 2027*."
   ]
 };
 
@@ -60,21 +61,6 @@ export const architectures: Architecture[] = [
   },
   {
     index: "03",
-    category: "DEEP LEARNING & DEEPFAKE DETECTION",
-    title: "MédiaTrace",
-    client: "Academic Project",
-    description: "MédiaTrace checks images and short videos for signs of deepfake manipulation. Built with a teammate for the Deep Learning module at EMSI Rabat, it runs entirely on CPU: a pretrained GenD model scores images, and a Vision Transformer scores up to 12 frames per video. FastAPI validates and decodes the media, and the Next.js interface shows the Real and Fake scores with the timestamps analyzed.",
-    image: "/assets/projects/mediatrace.webp",
-    github: "https://github.com/SalahKhadir/Deepfake-Detection",
-    stack: ["PYTORCH", "TRANSFORMERS", "FASTAPI", "NEXT.JS 16", "FFMPEG", "DOCKER", "GITHUB ACTIONS"],
-    coreFeatures: [
-      "82% accuracy on a held-out set of 50 face-swap images from the HiDF dataset",
-      "Model files pinned by SHA-256 and verified before they are loaded",
-      "CI covering linting, type checks, backend tests, and Docker Compose integration"
-    ]
-  },
-  {
-    index: "04",
     category: "MUSIC NON-PROFIT & INDEPENDENT LABEL",
     title: "Sounds of Morocco",
     client: "Live / Deployed",
@@ -87,6 +73,21 @@ export const architectures: Architecture[] = [
       "Demo submissions validated on the server and emailed through Resend, protected against duplicates",
       "SOM Journal, with artist features and the SOM RADAR series",
       "Scroll-driven storytelling, animated page transitions, and a 3D team carousel"
+    ]
+  },
+  {
+    index: "04",
+    category: "DEEP LEARNING & DEEPFAKE DETECTION",
+    title: "MédiaTrace",
+    client: "Academic Project",
+    description: "MédiaTrace checks images and short videos for signs of deepfake manipulation. Built with a teammate for the Deep Learning module at EMSI Rabat, it runs entirely on CPU: a pretrained GenD model scores images, and a Vision Transformer scores up to 12 frames per video. FastAPI validates and decodes the media, and the Next.js interface shows the Real and Fake scores with the timestamps analyzed.",
+    image: "/assets/projects/mediatrace.webp",
+    github: "https://github.com/SalahKhadir/Deepfake-Detection",
+    stack: ["PYTORCH", "TRANSFORMERS", "FASTAPI", "NEXT.JS 16", "FFMPEG", "DOCKER", "GITHUB ACTIONS"],
+    coreFeatures: [
+      "82% accuracy on a held-out set of 50 face-swap images from the HiDF dataset",
+      "Model files pinned by SHA-256 and verified before they are loaded",
+      "CI covering linting, type checks, backend tests, and Docker Compose integration"
     ]
   },
   {
@@ -222,7 +223,7 @@ export const services = [
   {
     index: "03",
     title: "Full-Stack Integration",
-    description: "Connecting enterprise backend engines to high-performance reactive web interfaces, real-time dashboards, and applied AI/RAG APIs.",
+    description: "Connecting enterprise backend engines to high-performance reactive web interfaces, real-time dashboards, and applied AI APIs.",
     tech: "React, Next.js, Tailwind CSS, TypeScript, REST APIs, SSE"
   }
 ];
@@ -230,7 +231,7 @@ export const services = [
 export const faqs = [
   {
     question: "When are you available for your PFE internship?",
-    answer: "I am available starting February 2027 for a full-time end-of-studies (PFE) internship (4 to 6 months), open to opportunities across Morocco (Casablanca, Rabat) and abroad."
+    answer: "I am available starting February 2027 for a full-time end-of-studies (PFE) internship (6 months), open to opportunities across Morocco (Casablanca, Rabat) and abroad."
   },
   {
     question: "What is your primary technical focus?",
@@ -284,6 +285,17 @@ export const experience = [
       "Implemented inspection entry and consultation, with input validation and database persistence for records, locations, and related actions.",
     ],
     stack: ["Laravel", "React", "REST API", "MySQL"],
+  },
+];
+
+export const competitions = [
+  {
+    period: "Dec 2026",
+    title: "AXA HackShield",
+    team: "Team PPN",
+    result: "2nd Place",
+    summary:
+      "My team moved up from eighth place in the qualifiers to second in the final. Our solution connected Azure DevOps work items to infrastructure deployments.",
   },
 ];
 
@@ -436,9 +448,9 @@ export const ui = {
     resumeCv: "Resume / CV"
   },
   page: {
-    engineeredSystemsTag: "// PRODUCTION PLATFORMS",
+    engineeredSystemsTag: "// SELECTED PROJECTS",
     engineeredSystemsTitle: "ENGINEERED SYSTEMS",
-    engineeredSystemsDesc: "High-throughput backend microservices, automated CI/CD delivery pipelines, and intelligent retrieval platforms engineered for resilience and scale.",
+    engineeredSystemsDesc: "An IT service desk, a dental practice system, and the live website of a Moroccan non-profit. Each one links to its source code.",
     capabilitiesTag: "// TECHNICAL DOMAINS",
     capabilitiesTitle: "CORE CAPABILITIES",
     capabilitiesDesc: "Specializing in resilient server architectures, automated deployment workflows, and contextual data pipelines.",
@@ -477,17 +489,18 @@ export const ui = {
     socialDesc: "Follow my work or send me a message on social platforms."
   },
   architectures: {
-    tagline: "// PRODUCTION PLATFORMS",
+    tagline: "// PROJECTS",
     title: "ENGINEERED SYSTEMS",
-    description: "High-throughput backend microservices, automated CI/CD delivery pipelines, and intelligent retrieval platforms engineered for resilience and scale.",
+    description: "Web applications from university, internships, and independent work, built mostly with Spring Boot, FastAPI, and Next.js. Each one links to its source code.",
     moreTitle: "More on GitHub",
     moreDescription: "Smaller projects and coursework, with source code."
   },
   experience: {
     tagline: "// PROFESSIONAL EXPERIENCE",
     title: "TRACK RECORD & CREDENTIALS",
-    description: "Career timeline, academic background, and official certifications.",
+    description: "Career timeline, competition results, academic background, and official certifications.",
     careerTimeline: "CAREER TIMELINE",
+    competitions: "COMPETITIONS",
     certifications: "CERTIFICATIONS",
     issuer: "ISSUER:",
     verifyCredential: "Verify credential",

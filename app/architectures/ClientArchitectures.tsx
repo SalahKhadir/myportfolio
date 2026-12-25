@@ -28,7 +28,7 @@ export default function ClientArchitectures() {
           {architectures.map((arch, idx) => (
             <StickyCard
               key={arch.index}
-              className="bg-white dark:bg-[#0c0c0e] rounded-3xl p-6 sm:p-10 border border-gray-200/80 dark:border-white/10 shadow-lg dark:shadow-2xl transition-all will-change-transform"
+              className="z-10 bg-white dark:bg-[#0c0c0e] rounded-3xl p-6 sm:p-10 border border-gray-200/80 dark:border-white/10 shadow-lg dark:shadow-2xl transition-all will-change-transform"
               top={`calc(6rem + ${idx * 24}px)`}
             >
               <ArchitectureCard 
